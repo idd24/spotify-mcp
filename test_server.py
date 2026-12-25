@@ -7,13 +7,13 @@ from fastmcp.exceptions import ToolError
 from main import mcp
 
 
-def test_agent_sees_all_three_tools():
+def test_agent_sees_all_tools():
     async def run():
         async with Client(mcp) as client:
             return await client.list_tools()
 
     names = {tool.name for tool in asyncio.run(run())}
-    assert names == {"search_tracks", "list_playlists", "add_to_playlist"}
+    assert names == {"search_tracks", "list_playlists", "add_to_playlist", "monthly_wrapped"}
 
 
 def test_limit_over_10_is_rejected():

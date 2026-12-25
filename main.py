@@ -8,7 +8,7 @@ import httpx
 mcp = FastMCP(
     "spotify-mcp",
     instructions="""
-    Search Spotify and add songs to the user's playlists.
+    Search Spotify, add songs to the user's playlists, and show their top artists and songs.
 
     If several tracks or playlists could match what the user asked for, ask which one they mean.
     If the user's request is vague, call add_to_playlist with dry_run first and confirm before adding.
@@ -87,6 +87,36 @@ def list_playlists() -> list[dict]:
         })
 
     return results
+
+@mcp.tool(annotations={"readOnlyHint": True})
+def monthly_wrapped() -> dict:
+    """
+    Get the user's monthly Spotify Wrapped: their top 3 artists and top 3 songs, best first.
+    Covers approximately the last 4 weeks, not a calendar month. Other periods are not available.
+    Spotify gives only the ranking, so do not state play counts or listening time.
+    """
+    top = {}
+    for kind in ("artists", "tracks"):
+        response = httpx.get(
+            f"https://api.spotify.com/v1/me/top/{kind}",
+            params={"time_range": "short_term", "limit": 3},
+            headers={"Authorization": f"Bearer {get_access_token()}"},
+        )
+        check_response(response, "This tool takes no inputs, so tell the user it failed.")
+        top[kind] = response.json()["items"]
+
+    return {
+        "period": "approximately the last 4 weeks",
+        "top_artists": [artist["name"] for artist in top["artists"]],
+        "top_songs": [
+            {
+                "name": track["name"],
+                "artist": ", ".join(artist["name"] for artist in track["artists"]),
+                "id": track["id"],
+            }
+            for track in top["tracks"]
+        ],
+    }
 
 @mcp.tool(annotations={
     "readOnlyHint": False,

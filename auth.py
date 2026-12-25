@@ -24,7 +24,7 @@ CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 
 # Must exactly match a redirect URI in your Spotify app's settings.
 REDIRECT_URI = "http://127.0.0.1:8888/callback"
-SCOPE = "playlist-read-private playlist-modify-private playlist-modify-public"  # space-separated; delete TOKEN_FILE after changing
+SCOPE = "playlist-read-private playlist-modify-private playlist-modify-public user-top-read"  # space-separated; delete TOKEN_FILE after changing
 TOKEN_FILE = Path(__file__).parent / ".spotify_token.json"
 
 

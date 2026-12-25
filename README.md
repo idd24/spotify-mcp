@@ -1,6 +1,6 @@
 # spotify-mcp
 
-An MCP server that lets an AI assistant search Spotify and add songs to your playlists.
+An MCP server that lets an AI assistant search Spotify, add songs to your playlists, and see your top artists and songs.
 
 ## Tools
 
@@ -8,6 +8,7 @@ An MCP server that lets an AI assistant search Spotify and add songs to your pla
 | --- | --- |
 | `search_tracks` | Search for tracks by title, artist, or both (up to 10 results) |
 | `list_playlists` | List your playlists (first 50) |
+| `monthly_wrapped` | Your top 3 artists and top 3 songs from roughly the last 4 weeks |
 | `add_to_playlist` | Add one track to a playlist; `dry_run` previews the track without adding it |
 
 ## Setup
