@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "spotify": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/spotify-mcp",
+        "main.py"
+      ],
+      "env": {}
+    }
+  }
+}
